@@ -24,7 +24,11 @@ http.createServer((req, res) => {
   try { urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname); }
   catch { res.writeHead(400); return res.end('Bad request'); }
 
-  if (urlPath === '/') urlPath = '/index.html';
+  if (urlPath.endsWith('/')) urlPath += 'index.html';
+  if (!path.extname(urlPath) && fs.existsSync(path.join(ROOT, urlPath, 'index.html'))) {
+    res.writeHead(301, { Location: urlPath + '/' });
+    return res.end();
+  }
   const file = path.normalize(path.join(ROOT, urlPath));
   if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end('Forbidden'); }
 

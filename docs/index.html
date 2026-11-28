@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Khaled &amp; Rawan — دعوة زفاف</title>
+<script>
+/* اللغة: الافتراضي عربي — ?lang=en للنسخة الإنجليزية */
+var LANG = 'en';
+document.documentElement.lang = LANG;
+document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+</script>
+<title>Khaled &amp; Noor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Parisienne&family=Amiri:wght@400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Parisienne&family=Amiri:wght@400;700&family=Montserrat:wght@600;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#FBF5EE; --cream-2:#F1E4D6; --card:#FFFBF8;
@@ -54,9 +60,16 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
 .orn b{font-weight:400;font-size:9px;color:var(--brown-lo)}
 .head .ar{font-family:"Amiri",serif;font-size:15px;color:var(--brown-lo);margin-top:11px;opacity:0}
 
-.tap{position:absolute;top:566px;left:0;right:0;text-align:center;z-index:9;opacity:0;
-  font-family:"Amiri",serif;font-size:14.5px;color:var(--brown-lo)}
-.tap span{display:inline-block;animation:breathe 3.4s ease-in-out infinite}
+.tap{position:absolute;top:516px;left:0;right:0;text-align:center;z-index:11;opacity:0;cursor:pointer}
+.tap .arw{display:block;width:22px;height:22px;margin:0 auto 4px;color:var(--brown);animation:arrowUp 1.2s ease-in-out infinite}
+.tap .pb{display:inline-block;padding:13px 28px;border-radius:40px;background:var(--brown);color:#FFF9F2;
+  font-family:"Amiri",serif;font-weight:700;font-size:19px;line-height:1.2;white-space:nowrap;
+  box-shadow:0 10px 22px -8px rgba(92,58,34,.65),0 0 0 0 rgba(116,75,45,.45);animation:tapPulse 1.9s ease-in-out infinite}
+html[lang=en] .tap .pb{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;letter-spacing:.02em}
+@keyframes arrowUp{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-7px);opacity:1}}
+@keyframes tapPulse{0%,100%{transform:scale(1);box-shadow:0 10px 22px -8px rgba(92,58,34,.65),0 0 0 0 rgba(116,75,45,.45)}
+  50%{transform:scale(1.05);box-shadow:0 12px 26px -8px rgba(92,58,34,.7),0 0 0 11px rgba(116,75,45,0)}}
+.tilt{cursor:pointer}
 @keyframes breathe{0%,100%{opacity:.42;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 
 /* الطبقات: حلق(3) < الدعوة(4) < جسم الظرف(5) < الختم(10) */
@@ -131,6 +144,10 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
 .seal::after{content:"";position:absolute;inset:9px;border-radius:50%;
   border:1px solid rgba(116,75,45,.24);
   box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
+html[lang=ar] .head .kicker{letter-spacing:.04em;font-family:"Amiri",serif;font-size:17px;font-weight:700}
+html[lang=ar] .head .en{font-family:"Aref Ruqaa","Amiri",serif;font-size:36px}
+html[lang=en] .head .ar{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px}
+html[lang=ar] .seal b{font-family:"Aref Ruqaa","Amiri",serif;font-size:26px;letter-spacing:0}
 .seal b{position:relative;font-family:"Parisienne",cursive;font-weight:400;font-size:25px;
   color:var(--brown);line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 1px rgba(116,75,45,.25)}
 .seal:focus-visible{outline:1px solid var(--brown-lo);outline-offset:9px}
@@ -152,12 +169,27 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
 .greet{position:absolute;top:14px;left:0;right:0;text-align:center;font-family:"Amiri",serif;
   font-size:15px;color:var(--brown-lo);opacity:0;z-index:2}
 .card{position:relative;background:var(--card);
-  height:calc(100dvh - 20px);width:auto;aspect-ratio:3771900/5321300;max-width:calc(100vw - 20px);
+  width:min(calc(100vw - 20px),calc((100dvh - 20px) * 3771900 / 5321300));aspect-ratio:3771900/5321300;container-type:inline-size;
   border-radius:3px;overflow:hidden;
   box-shadow:0 40px 70px -32px rgba(96,74,54,.42),0 2px 8px rgba(96,74,54,.08)}
 .card .el{position:absolute;opacity:0;will-change:transform,opacity}
 .card .el img{display:block;width:100%;height:100%}
 #elLocation{cursor:pointer}
+.locbtn{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:1.6cqw;
+  border:1px solid rgba(116,75,45,.38);border-radius:999px;cursor:pointer;overflow:hidden;
+  background:linear-gradient(180deg,#FFFFFF,#F8ECE2);color:var(--brown);
+  font:700 2.9cqw/1 "Cairo","Montserrat",sans-serif;letter-spacing:0;
+  box-shadow:0 1.2cqw 3cqw -1cqw rgba(116,75,45,.5),0 0 0 0 rgba(116,75,45,.35);animation:locPulse 1.9s ease-in-out infinite}
+html[lang=en] .locbtn{font-family:"Montserrat",sans-serif;font-weight:600;letter-spacing:.04em}
+.locbtn .pin{display:grid;place-items:center;width:5.4cqw;height:5.4cqw;border-radius:50%;background:var(--brown);color:#fff;
+  animation:pinHop 1.5s ease-in-out infinite}
+.locbtn .pin svg{width:3.2cqw;height:3.2cqw}
+.locbtn .shine{position:absolute;top:0;bottom:0;width:26%;left:-40%;transform:skewX(-20deg);pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes locPulse{0%,100%{transform:scale(1);box-shadow:0 1.2cqw 3cqw -1cqw rgba(116,75,45,.5),0 0 0 0 rgba(116,75,45,.38)}
+  50%{transform:scale(1.05);box-shadow:0 1.6cqw 3.4cqw -1cqw rgba(116,75,45,.55),0 0 0 2.4cqw rgba(116,75,45,0)}}
+@keyframes pinHop{0%,100%{transform:translateY(0)}35%{transform:translateY(-24%)}55%{transform:translateY(0)}}
+@keyframes shine{0%{left:-40%}55%,100%{left:135%}}
 .tools{display:flex;gap:10px;justify-content:center;margin-top:20px;opacity:0}
 .btn{font-family:"Amiri",serif;font-size:14px;padding:11px 21px;border-radius:2px;cursor:pointer;
   border:1px solid var(--brown-lo);background:rgba(255,253,250,.88);color:var(--brown);transition:.3s}
@@ -171,7 +203,7 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
   color:var(--brown);cursor:pointer;font-size:14px;opacity:0;transition:opacity .8s;
   display:grid;place-items:center}
 .sound.show{opacity:1}
-@media(prefers-reduced-motion:reduce){.halo,.tap span{animation:none}}
+@media(prefers-reduced-motion:reduce){.halo,.tap .pb,.tap .arw,.locbtn,.locbtn .pin,.locbtn .shine{animation:none}}
 </style>
 </head>
 <body>
@@ -187,10 +219,10 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
   <div class="scene" id="scene">
 
     <div class="head">
-      <p class="kicker" id="kicker">Khaled &amp; Rawan</p>
-      <p class="en" id="hEn">A Special Invitation</p>
+      <p class="kicker" id="kicker"></p>
+      <p class="en" id="hEn"></p>
       <div class="orn" id="orn"><i></i><b>❖</b><i></i></div>
-      <p class="ar" id="hAr">دعوة تخصّك… في انتظارك</p>
+      <p class="ar" id="hAr"></p>
     </div>
 
     <div class="tilt" id="tilt">
@@ -214,10 +246,13 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
 
       <div class="sealsprig" id="sealsprig"><img src="assets/bouquet.png" alt=""></div>
       <div class="halo" id="halo"></div>
-      <button class="seal" id="seal" aria-label="افتح الدعوة"><b>K R</b></button>
+      <button class="seal" id="seal" aria-label="افتح الدعوة"><b></b></button>
     </div>
 
-    <p class="tap" id="tap"><span>اضغط على الختم لفتح الدعوة</span></p>
+    <div class="tap" id="tap">
+      <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+      <span class="pb" id="tapTxt"></span>
+    </div>
   </div>
 </main>
 
@@ -229,50 +264,90 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
 <script>
 /* ═════════ الإعدادات ═════════ */
 const CONFIG = {
-  mapUrl:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("دار ضباط النقل قاعة الميراج"),  // استبدله بلينك الموقع الدقيق من Google Maps لو عايز
+  mapUrl:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("دار ضباط النقل قاعة الميراج"),  // استبدله بلينك الموقع الدقيق لو عايز
   musicUrl:"song.mp3",                 // لينك MP3 (فاضي = موسيقى هادية مولّدة)
   startISO:"2026-12-20T19:00:00",
-  endISO:"2026-12-21T00:00:00",
-  title:"حفل زفاف خالد و رَوان"
+  endISO:"2026-12-21T00:00:00"
 };
 /* ═══════════════════════════════ */
 
-const LAYERS = {
-  topflora: {l:0.00000, t:0.00000, w:1.00000, h:0.13144, src:"assets/topflora.png"},
-  sprigs: {l:0.00000, t:0.75859, w:1.00000, h:0.24141, src:"assets/sprigs.png"},
-  bottomflora: {l:0.00000, t:0.88058, w:1.00000, h:0.11942, src:"assets/bottomflora.png"},
-  arch: {l:0.27000, t:0.06000, w:0.46044, h:0.41040, src:"assets/arch.png"},
-  invited: {l:0.32889, t:0.50118, w:0.34111, h:0.01576, src:"assets/invited.png"},
-  party: {l:0.16778, t:0.54137, w:0.67556, h:0.10402, src:"assets/party.png"},
-  names: {l:0.27611, t:0.65169, w:0.44778, h:0.03940, html:`<svg viewBox="0 0 403 50" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Khaled & Rawan">
-    <text x="201.5" y="39" text-anchor="middle" fill="#744B2D" font-family="Montserrat,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="43">Khaled &amp; Rawan</text>
-  </svg>`},
-  date: {l:0.25111, t:0.70200, w:0.53111, h:0.08668, html:`<svg viewBox="0 0 478 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="20 December 2026">
-    <g fill="none" stroke="#744B2D" stroke-width="2.2" stroke-linecap="round">
+const AR = LANG === 'ar';
+const T = AR ? {
+  title:'خالد و نور — دعوة زفاف', kicker:'خالد و نور', hEn:'دعوة خاصة', hAr:'دعوة تخصّك… في انتظارك',
+  tap:'اضغط على الظرف لفتح الدعوة', seal:'خ ن', open:'افتح الدعوة', greet:n=>`عزيزنا ${n} ♡`, loc:'عرض الموقع', music:'الموسيقى'
+} : {
+  title:'Khaled & Noor — Wedding Invitation', kicker:'Khaled & Noor', hEn:'A Special Invitation', hAr:'An invitation made just for you',
+  tap:'Tap the envelope to open', seal:'K N', open:'Open the invitation', greet:n=>`Dear ${n} ♡`, loc:'View Location', music:'Music'
+};
+const $ = s => document.querySelector(s);
+document.title = T.title;
+$('#kicker').textContent = T.kicker; $('#hEn').textContent = T.hEn; $('#hAr').textContent = T.hAr;
+$('#tapTxt').textContent = T.tap; $('#seal b').textContent = T.seal;
+$('#seal').setAttribute('aria-label', T.open); $('#sound').setAttribute('aria-label', T.music);
+document.querySelector('.letter img').src = `assets/letter-${LANG}.jpg`;
+
+/* ─── طبقات الدعوة (مواقع نسبية) ─── */
+const BR = '#744B2D';
+const svg = (vb, inner, label) => `<svg viewBox="${vb}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="${label}">${inner}</svg>`;
+const dateSVG = (L, M, R) => svg('0 0 478 110', `
+    <g fill="none" stroke="${BR}" stroke-width="2.2" stroke-linecap="round">
       <path d="M1 35H159M288 35H446M1 108H446"/>
       <path d="M158.5 108V67A65 65 0 0 1 288.5 67V108"/>
     </g>
-    <g fill="#744B2D" font-family="Montserrat,'Segoe UI',Arial,sans-serif" font-weight="600" text-anchor="middle">
-      <text x="80" y="78" font-size="21" letter-spacing="1.4">DECEMBER</text>
-      <text x="223.5" y="86" font-size="60" font-weight="700">20</text>
-      <text x="367" y="78" font-size="21" letter-spacing="2.2">2026</text>
-    </g>
-  </svg>`},
-  venue: {l:0.20000, t:0.80400, w:0.60000, h:0.07300, html:`<svg viewBox="0 0 540 93" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="دار ضباط النقل - قاعة الميراج">
-    <g fill="#744B2D" font-family="Amiri,serif" font-weight="700" text-anchor="middle" direction="rtl">
-      <text x="270" y="40" font-size="39">دار ضباط النقل</text>
-      <text x="270" y="84" font-size="32" fill="#8A6244">قاعة الميراج</text>
-    </g>
-  </svg>`},
-  location: {l:0.40111, t:0.89300, w:0.19778, h:0.01970, src:"assets/location.png"}
+    <g fill="${BR}" text-anchor="middle">
+      <text x="80"    y="78" font-size="${L.size}" font-family="${L.font}" font-weight="${L.w}" letter-spacing="${L.ls}">${L.t}</text>
+      <text x="223.5" y="86" font-size="60" font-family="Montserrat,'Segoe UI',Arial,sans-serif" font-weight="700">${M}</text>
+      <text x="367"   y="78" font-size="${R.size}" font-family="${R.font}" font-weight="${R.w}" letter-spacing="${R.ls}">${R.t}</text>
+    </g>`, '20 December 2026');
+const MONT = "Montserrat,'Segoe UI',Arial,sans-serif", CAIRO = "Cairo,'Segoe UI',Tahoma,sans-serif";
+
+const LOC = `<button class="locbtn" type="button" aria-label="${T.loc}">
+    <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span>
+    <span class="lt">${T.loc}</span><i class="shine"></i></button>`;
+
+const LAYERS = {
+  topflora:    {l:0.00000, t:0.00000, w:1.00000, h:0.13144, src:"assets/topflora.png"},
+  sprigs:      {l:0.00000, t:0.75859, w:1.00000, h:0.24141, src:"assets/sprigs.png"},
+  bottomflora: {l:0.00000, t:0.88058, w:1.00000, h:0.11942, src:"assets/bottomflora.png"},
+  arch:        {l:0.27000, t:0.06000, w:0.46044, h:0.41040, src:"assets/arch.png"},
+  location:    {l:0.30000, t:0.89000, w:0.40000, h:0.05000, html:LOC}
 };
+if (AR){
+  Object.assign(LAYERS, {
+    invited: {l:0.30000, t:0.49550, w:0.40000, h:0.03150, html:svg('0 0 360 40',
+      `<text x="180" y="29" text-anchor="middle" font-family="Amiri,serif" font-size="25" font-weight="700" fill="${BR}" opacity=".85">أنتم مدعوون إلى</text>`,'أنتم مدعوون إلى')},
+    party: {l:0.16778, t:0.53900, w:0.67556, h:0.10402, html:svg('0 0 608 132',
+      `<text x="304" y="100" text-anchor="middle" font-family="'Aref Ruqaa',Amiri,serif" font-weight="700" font-size="112" fill="${BR}">حفل زفاف</text>`,'حفل زفاف')},
+    names: {l:0.27611, t:0.65169, w:0.44778, h:0.03940, html:svg('0 0 403 50',
+      `<text x="201.5" y="38" text-anchor="middle" fill="${BR}" font-family="${CAIRO}" font-weight="700" font-size="40">خالد و نور</text>`,'خالد و نور')},
+    date: {l:0.25111, t:0.70200, w:0.53111, h:0.08668, html:dateSVG(
+      {t:'2026', size:21, font:MONT, w:600, ls:2.2}, '20', {t:'ديسمبر', size:25, font:CAIRO, w:700, ls:0})},
+    venue: {l:0.20000, t:0.79600, w:0.60000, h:0.07300, html:svg('0 0 540 93',
+      `<g font-family="Amiri,serif" font-weight="700" text-anchor="middle" direction="rtl">
+        <text x="270" y="40" font-size="39" fill="${BR}">دار ضباط النقل</text>
+        <text x="270" y="84" font-size="32" fill="#8A6244">قاعة الميراج</text></g>`,'دار ضباط النقل - قاعة الميراج')}
+  });
+} else {
+  Object.assign(LAYERS, {
+    invited: {l:0.32889, t:0.50118, w:0.34111, h:0.01576, src:"assets/invited.png"},
+    party:   {l:0.16778, t:0.54137, w:0.67556, h:0.10402, src:"assets/party.png"},
+    names: {l:0.27611, t:0.65169, w:0.44778, h:0.03940, html:svg('0 0 403 50',
+      `<text x="201.5" y="39" text-anchor="middle" fill="${BR}" font-family="${MONT}" font-weight="700" font-size="43">Khaled &amp; Noor</text>`,'Khaled & Noor')},
+    date: {l:0.25111, t:0.70200, w:0.53111, h:0.08668, html:dateSVG(
+      {t:'DECEMBER', size:21, font:MONT, w:600, ls:1.4}, '20', {t:'2026', size:21, font:MONT, w:600, ls:2.2})},
+    venue: {l:0.20000, t:0.79600, w:0.60000, h:0.07300, html:svg('0 0 540 93',
+      `<g font-family="${MONT}" font-weight="700" text-anchor="middle">
+        <text x="270" y="38" font-size="29" fill="${BR}" letter-spacing=".6">TRANSPORT OFFICERS CLUB</text>
+        <text x="270" y="80" font-size="25" fill="#8A6244" font-weight="600" letter-spacing="1.4">AL MIRAGE HALL</text></g>`,'Transport Officers Club - Al Mirage Hall')}
+  });
+}
 const ORDER = ['topflora','sprigs','bottomflora','arch','invited','party','names','date','venue','location'];
-const $ = s => document.querySelector(s);
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OUT  = 'cubic-bezier(.16,1,.3,1)';
 const SOFT = 'cubic-bezier(.55,0,.25,1)';
 
-/* بناء الدعوة من عناصر الـ PPT */
+/* بناء الدعوة */
 const card = $('#card');
 ORDER.forEach(k => {
   const m = LAYERS[k], d = document.createElement('div');
@@ -282,25 +357,25 @@ ORDER.forEach(k => {
   d.innerHTML = m.html || `<img src="${m.src}" alt="">`;
   card.appendChild(d);
 });
-$('#elLocation').onclick = () => window.open(CONFIG.mapUrl,'_blank');
+$('#elLocation').addEventListener('click', () => window.open(CONFIG.mapUrl,'_blank','noopener'));
 
 const guest = new URLSearchParams(location.search).get('name');
-if (guest) $('#greet').textContent = `عزيزنا ${guest} ♡`;
+if (guest) $('#greet').textContent = T.greet(guest);
 
-/* ─── الافتتاحية: الظرف بيتحط والختم بيتختم ─── */
+/* ─── الافتتاحية ─── */
 const A=(el,k,o)=>el.animate(k,{fill:'forwards',...o});
 window.addEventListener('load', intro);
 function intro(){
   [['#gTop',0,.92],['#gBot',120,.92],['#sL',240,.75],['#sR',300,.75]].forEach(([s,d,o])=>
     A($(s), [{opacity:0, transform:'translateY(-8px)'},{opacity:o, transform:'none'}],
-      {duration:1400, delay:d, easing:OUT}));
+      {duration:1200, delay:d, easing:OUT}));
 
-  [['#kicker',300],['#hEn',450],['#orn',650],['#hAr',800],['#tap',1100]].forEach(([s,d])=>
+  [['#kicker',250],['#hEn',380],['#orn',520],['#hAr',640],['#tap',800]].forEach(([s,d])=>
     A($(s), [{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}],
-      {duration:1000, delay:d, easing:OUT}));
+      {duration:900, delay:d, easing:OUT}));
 
   idleFloat(); ambient();
-  for (let i=0;i<12;i++) setTimeout(()=>petal(.55), 200+i*380);
+  for (let i=0;i<10;i++) setTimeout(()=>petal(.55), 200+i*380);
 }
 
 /* طفو هادي + بتلات خفيفة قبل الفتح */
@@ -309,15 +384,12 @@ function idleFloat(){
   if (reduce) return;
   floatAnim = $('#tilt').animate([
     {transform:'translateY(0)'},{transform:'translateY(-7px)'},{transform:'translateY(0)'}
-  ], {duration:6000, iterations:Infinity, easing:'ease-in-out'});
+  ], {duration:5000, iterations:Infinity, easing:'ease-in-out'});
 }
-function ambient(){
-  if (reduce) return;
-  ambientTimer = setInterval(()=> petal(.55), 900);
-}
+function ambient(){ if (!reduce) ambientTimer = setInterval(()=> petal(.55), 900); }
 let ambientTimer=null;
 
-/* ميل خفيف مع حركة الأصبع/الماوس */
+/* ميل خفيف مع حركة الماوس */
 const scene=$('#scene'), tilt=$('#tilt');
 if (!reduce && matchMedia('(hover:hover)').matches){
   scene.addEventListener('pointermove', e=>{
@@ -329,84 +401,80 @@ if (!reduce && matchMedia('(hover:hover)').matches){
   scene.addEventListener('pointerleave', ()=>{ if(!opened) tilt.style.transform=''; });
 }
 
-/* ─── الفتح ─── */
+/* ─── الفتح (أسرع) — الضغط على الظرف أو الختم أو الكلمة ─── */
 let opened=false;
-$('#seal').addEventListener('click', () => {
+function openInvitation(){
   if (opened) return; opened = true;
   clearInterval(ambientTimer);
   if (floatAnim) floatAnim.cancel();
-  tilt.style.transform='';
+  tilt.style.transform=''; tilt.style.cursor='default';
   startMusic();
-  setTimeout(()=> $('#sound').classList.add('show'), 1200);
+  setTimeout(()=> $('#sound').classList.add('show'), 900);
   const halo=$('#halo'); if (halo) halo.remove();
 
   ['#kicker','#hEn','#orn','#hAr','#tap'].forEach((s,i)=>
-    A($(s), [{opacity:1},{opacity:0}], {duration:700, delay:i*60, easing:'ease'}));
+    A($(s), [{opacity:1},{opacity:0}], {duration:350, delay:i*30, easing:'ease'}));
 
-  // الختم يتكسر ويقع
+  // الختم يتكسر
   A($('#seal'), [
     {transform:'translate(-50%,-50%) scale(1)', opacity:1},
-    {transform:'translate(-50%,-63%) scale(1.09) rotate(-8deg)', opacity:1, offset:.3},
+    {transform:'translate(-50%,-60%) scale(1.08) rotate(-8deg)', opacity:1, offset:.28},
     {transform:'translate(-50%,58%) scale(.84) rotate(38deg)', opacity:0}
-  ], {duration:1000, easing:'cubic-bezier(.4,-.3,.3,1)'});
-
+  ], {duration:620, easing:'cubic-bezier(.4,-.3,.3,1)'});
   A($('#sealsprig'), [
     {opacity:1, transform:'translate(-50%,-38%) rotate(-2deg)'},
     {opacity:0, transform:'translate(-50%,-18%) rotate(-14deg) scale(.92)'}
-  ], {duration:900, easing:OUT});
+  ], {duration:560, easing:OUT});
   $('#letter').style.opacity = 1;
 
-  // الحلق يتفتح ببطء ويروح ورا
-  setTimeout(()=>{ $('#flapLayer').style.zIndex = 3; }, 1120);
+  // الحلق يتفتح
+  setTimeout(()=>{ $('#flapLayer').style.zIndex = 3; }, 520);
   A($('#cover'), [
-    {transform:'scaleY(1)'},
-    {transform:'scaleY(.53)', offset:.34},
-    {transform:'scaleY(0)',   offset:.50},
-    {transform:'scaleY(0)'}
-  ], {duration:1600, delay:520, easing:SOFT});
+    {transform:'scaleY(1)'},{transform:'scaleY(.53)', offset:.34},{transform:'scaleY(0)', offset:.50},{transform:'scaleY(0)'}
+  ], {duration:900, delay:220, easing:SOFT});
   A($('#flapLayer'), [
-    {transform:'rotateX(0)'},
-    {transform:'rotateX(-58deg)', offset:.34},
-    {transform:'rotateX(-120deg)', offset:.62},
-    {transform:'rotateX(-181deg)', offset:.88},
-    {transform:'rotateX(-177deg)'}
-  ], {duration:1600, delay:520, easing:SOFT});
+    {transform:'rotateX(0)'},{transform:'rotateX(-58deg)', offset:.34},{transform:'rotateX(-120deg)', offset:.62},
+    {transform:'rotateX(-181deg)', offset:.88},{transform:'rotateX(-177deg)'}
+  ], {duration:900, delay:220, easing:SOFT});
 
-  // الدعوة تنسحب من جوه الظرف
+  // الدعوة تطلع من الظرف
   A($('#letter'), [
     {transform:'scale(.5) translateY(0)'},
-    {transform:'scale(.55) translateY(-56px)', offset:.32},
-    {transform:'scale(.62) translateY(-142px)', offset:.66},
-    {transform:'scale(.68) translateY(-208px)'}
-  ], {duration:1800, delay:1700, easing:OUT});
+    {transform:'scale(.58) translateY(-70px)', offset:.35},
+    {transform:'scale(.7) translateY(-190px)'}
+  ], {duration:900, delay:650, easing:OUT});
 
-  // الظرف يهبط والدعوة تروح للعرض الكامل
+  // الظرف يهبط والدعوة للعرض الكامل
   setTimeout(()=>{
-    A($('#env'), [{transform:'translateY(0)', opacity:1},
-                  {transform:'translateY(230px)', opacity:0}], {duration:1200, easing:SOFT});
+    A($('#env'), [{transform:'translateY(0)', opacity:1},{transform:'translateY(230px)', opacity:0}], {duration:700, easing:SOFT});
     A($('#flapLayer'), [{transform:'rotateX(-177deg) translateY(0)', opacity:1},
-                        {transform:'rotateX(-177deg) translateY(-230px)', opacity:0}],
-      {duration:1200, easing:SOFT});
-    A($('#shadow'), [{opacity:1},{opacity:0}], {duration:800, easing:'ease'});
-    A($('#letter'), [{transform:'scale(.68) translateY(-208px)', opacity:1},
-                     {transform:'scale(.86) translateY(-222px)', opacity:0}],
-      {duration:900, delay:300, easing:OUT});
+                        {transform:'rotateX(-177deg) translateY(-230px)', opacity:0}], {duration:700, easing:SOFT});
+    A($('#shadow'), [{opacity:1},{opacity:0}], {duration:500, easing:'ease'});
+    A($('#letter'), [{transform:'scale(.7) translateY(-190px)', opacity:1},
+                     {transform:'scale(.88) translateY(-205px)', opacity:0}], {duration:550, delay:120, easing:OUT});
     $('#viewer').classList.add('on');
-    A($('#viewer'), [{opacity:0},{opacity:1}], {duration:900, delay:300, easing:'ease'});
-    for (let i=0;i<40;i++) setTimeout(()=>petal(1), i*130);
-  }, 3600);
+    A($('#viewer'), [{opacity:0},{opacity:1}], {duration:550, delay:80, easing:'ease'});
+    for (let i=0;i<26;i++) setTimeout(()=>petal(1), i*90);
 
-  // العناصر تظهر واحد ورا التاني — على مهل
-  setTimeout(()=>{
+    // العناصر تظهر بسرعة ورا بعض
     ORDER.forEach((k,i)=>{
       const el=document.getElementById('el'+k[0].toUpperCase()+k.slice(1));
-      A(el, [{opacity:0, transform:'translateY(20px) scale(.98)'},
-             {opacity:1, transform:'none'}],
-        {duration:1100, delay:i*520, easing:OUT});
+      const delay = i<3 ? 150 : 250 + (i-3)*130;
+      if (k==='location'){
+        A(el, [{opacity:0, transform:'translateY(34px) scale(.5)'},
+               {opacity:1, transform:'translateY(-6px) scale(1.08)', offset:.65},
+               {opacity:1, transform:'none'}], {duration:900, delay, easing:'cubic-bezier(.3,1.4,.5,1)'});
+      } else {
+        A(el, [{opacity:0, transform:'translateY(16px) scale(.98)'},{opacity:1, transform:'none'}],
+          {duration:650, delay, easing:OUT});
+      }
     });
     A($('#greet'), [{opacity:0, transform:'translateY(12px)'},{opacity:1, transform:'none'}],
-      {duration:900, delay:ORDER.length*520, easing:OUT});
-  }, 4700);
+      {duration:600, delay:250+(ORDER.length-3)*130, easing:OUT});
+  }, 1750);
+}
+['#seal','#env','#flapLayer','#letter','#tap','#sealsprig'].forEach(s=>{
+  const el=$(s); if (el) el.addEventListener('click', openInvitation);
 });
 
 /* بتلة واحدة */
@@ -442,20 +510,14 @@ function startMusic(){
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   master=ctx.createGain(); master.gain.value=0;
   const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2300;
-  const dly=ctx.createDelay(); dly.delayTime.value=.45;
-  const fb=ctx.createGain(); fb.gain.value=.34;
-  const wet=ctx.createGain(); wet.gain.value=.3;
   master.connect(lp); lp.connect(ctx.destination);
-  lp.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(wet); wet.connect(ctx.destination);
   master.gain.linearRampToValueAtTime(.19, ctx.currentTime+5);
   const scale=[293.66,329.63,392.00,440.00,493.88,587.33,659.25,783.99];
   const note=()=>{
-    const f=scale[Math.floor(Math.random()*scale.length)]*(Math.random()<.2?2:1);
+    const f=scale[Math.floor(Math.random()*scale.length)];
     const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
     o.type='triangle'; o.frequency.value=f;
-    g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(.14,t+.06);
-    g.gain.exponentialRampToValueAtTime(.0008,t+3.4);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.14,t+.06); g.gain.exponentialRampToValueAtTime(.0008,t+3.4);
     o.connect(g); g.connect(master); o.start(t); o.stop(t+3.6);
   };
   note(); setInterval(note,1000);
@@ -467,11 +529,12 @@ $('#sound').addEventListener('click', e=>{
   if (master)  master.gain.linearRampToValueAtTime(muted?0:.19, ctx.currentTime+.6);
 });
 
-/* تشغيل الموسيقى في أقرب لحظة ممكنة: محاولة فور فتح اللينك، وإلا أول أي تفاعل */
+/* تشغيل الموسيقى في أقرب لحظة ممكنة: أول تفاعل */
 window.addEventListener('load', ()=>{ try{ startMusic(); }catch(e){} });
 ['pointerdown','touchstart','keydown'].forEach(ev=>
   document.addEventListener(ev, ()=>{ try{ startMusic(); }catch(e){} }, {passive:true})
 );
+
 </script>
 </body>
 </html>
